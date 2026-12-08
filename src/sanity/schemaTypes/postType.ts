@@ -1,7 +1,7 @@
+// src/sanity/schemaTypes/postType.ts
 import { defineType, defineField, defineArrayMember } from 'sanity';
-import { BookIcon } from '@sanity/icons';
-import { ImageIcon } from '@sanity/icons';
-import { BlockquoteIcon } from '@sanity/icons';
+import { BookIcon, ImageIcon, ImagesIcon, BlockquoteIcon } from '@sanity/icons';
+import { isUniquePerLanguage } from '../lib/isUniquePerLanguage';
 
 export const postType = defineType({
   type: 'document',
@@ -9,15 +9,32 @@ export const postType = defineType({
   title: 'Post',
   fields: [
     defineField({
+      name: 'language',
+      type: 'string',
+      readOnly: true,
+      hidden: true,
+    }),
+    defineField({
       type: 'string',
       name: 'title',
       title: 'Title',
       validation: (e) => e.required(),
     }),
     defineField({
+      name: 'author',
+      title: 'Author',
+      type: 'reference',
+      to: [{ type: 'author' }],
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
       type: 'slug',
       name: 'slug',
-      title: 'slug',
+      title: 'Slug',
+      options: {
+        source: 'title',
+        isUnique: isUniquePerLanguage,
+      },
       validation: (e) => e.required(),
     }),
     defineField({
@@ -25,6 +42,12 @@ export const postType = defineType({
       name: 'description',
       title: 'Description',
       validation: (e) => e.required(),
+    }),
+    defineField({
+      name: 'categories',
+      title: 'Categories',
+      type: 'array',
+      of: [defineArrayMember({ type: 'reference', to: [{ type: 'categories' }] })],
     }),
     defineField({
       type: 'datetime',
@@ -58,18 +81,16 @@ export const postType = defineType({
             ],
           },
         }),
+        // Single full-width / inline image (can be added infinitely anywhere in content)
         defineArrayMember({
           type: 'image',
           icon: ImageIcon,
-          options: { hotspot: true }, // enables cropping/focal point
+          options: { hotspot: true },
           fields: [
             {
               name: 'caption',
               type: 'string',
               title: 'Caption',
-              options: {
-                isHighlighted: true, // shows inside the editor
-              },
             },
             {
               name: 'alt',
@@ -79,6 +100,74 @@ export const postType = defineType({
               validation: (Rule) => Rule.required(),
             },
           ],
+        }),
+        // Multi-image group / gallery block inside the article body
+        defineArrayMember({
+          type: 'object',
+          name: 'imageGallery',
+          title: 'Image Gallery',
+          icon: ImagesIcon,
+          fields: [
+            defineField({
+              name: 'images',
+              title: 'Images',
+              type: 'array',
+              validation: (Rule) => Rule.required().min(2),
+              of: [
+                defineArrayMember({
+                  type: 'image',
+                  options: { hotspot: true },
+                  fields: [
+                    defineField({
+                      name: 'caption',
+                      type: 'string',
+                      title: 'Caption',
+                    }),
+                    defineField({
+                      name: 'alt',
+                      type: 'string',
+                      title: 'Alt text',
+                      validation: (Rule) => Rule.required(),
+                    }),
+                  ],
+                }),
+              ],
+            }),
+            defineField({
+              name: 'layout',
+              title: 'Grid Layout',
+              type: 'string',
+              initialValue: 'grid-2',
+              options: {
+                list: [
+                  { title: '2-Column Grid', value: 'grid-2' },
+                  { title: '3-Column Grid', value: 'grid-3' },
+                  { title: 'Carousel / Strip', value: 'strip' },
+                ],
+                layout: 'radio',
+              },
+            }),
+            defineField({
+              name: 'caption',
+              title: 'Gallery Caption (Optional)',
+              type: 'string',
+            }),
+          ],
+          preview: {
+            select: {
+              images: 'images',
+              layout: 'layout',
+              caption: 'caption',
+            },
+            prepare({ images, layout, caption }) {
+              const count = Array.isArray(images) ? images.length : 0;
+              return {
+                title: caption || `Image Gallery (${count} images)`,
+                subtitle: `Layout: ${layout || 'grid-2'}`,
+                media: images?.[0],
+              };
+            },
+          },
         }),
         defineArrayMember({
           type: 'object',
@@ -110,6 +199,11 @@ export const postType = defineType({
           name: 'caption',
           type: 'string',
         }),
+        defineField({
+          name: 'alt',
+          type: 'string',
+          title: 'Alt text',
+        }),
       ],
     }),
     defineField({
@@ -119,4 +213,19 @@ export const postType = defineType({
       of: [defineArrayMember({ type: 'reference', to: [{ type: 'tag' }] })],
     }),
   ],
+  preview: {
+    select: {
+      title: 'title',
+      language: 'language',
+      slug: 'slug.current',
+      media: 'mainImage',
+    },
+    prepare({ title, language, slug, media }) {
+      return {
+        title,
+        subtitle: `[${(language || 'unassigned').toUpperCase()}] /posts/${slug || ''}`,
+        media,
+      };
+    },
+  },
 });

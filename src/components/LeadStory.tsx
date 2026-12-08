@@ -61,7 +61,7 @@ export default function LeadStory({
 
       <Divider className="md:hidden" />
 
-      <ul className="z-10 grid grid-cols-1 gap-4 bg-background md:grid-cols-3 md:gap-3 md:col-span-2 md:row-start-2 md:absolute md:left-0 md:top-[-115] md:h-29 md:w-100 md:gap-x-2 md:bg-panel md:pr-3 md:pt-2 lg:absolute lg:left-0 lg:top-[-215] lg:h-54 lg:w-150 lg:gap-x-2 lg:bg-panel lg:pr-3 lg:pt-2">
+      <ul className="z-10 grid grid-cols-1 gap-4 bg-background md:grid-cols-3 md:gap-3 md:col-span-2 md:row-start-2 md:absolute md:left-0 md:top-[-115] md:h-29 md:w-100 md:gap-x-2 md:pr-3 md:pt-2 lg:absolute lg:left-0 lg:top-[-215] lg:h-54 lg:w-150 lg:gap-x-2 lg:pr-3 lg:pt-2">
         {related.map((item) => (
           <li key={item.href}>
             <Link

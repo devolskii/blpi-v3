@@ -1,26 +1,37 @@
-import { defineType, defineField, defineArrayMember } from 'sanity';
+import { defineField, defineType } from 'sanity';
+
 export const tagType = defineType({
-  type: 'document',
   name: 'tag',
   title: 'Tag',
+  type: 'document',
   fields: [
     defineField({
-      type: 'string',
-      name: 'name',
-      title: 'Name',
-      validation: (e) => e.required(),
+      name: 'title',
+      title: 'Tag Title',
+      type: 'localeString',
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
-      type: 'slug',
       name: 'slug',
-      title: 'slug',
-      validation: (e) => e.required(),
-    }),
-    defineField({
-      type: 'array',
-      name: 'posts',
-      title: 'posts',
-      of: [defineArrayMember({ type: 'reference', to: [{ type: 'post' }] })],
+      title: 'Slug',
+      type: 'slug',
+      options: {
+        source: 'title.en',
+      },
+      validation: (Rule) => Rule.required(),
     }),
   ],
+  preview: {
+    select: {
+      en: 'title.en',
+      bn: 'title.bn',
+      slug: 'slug.current',
+    },
+    prepare({ en, bn, slug }) {
+      return {
+        title: `${en || ''} / ${bn || ''}`,
+        subtitle: slug ? `#${slug}` : '',
+      };
+    },
+  },
 });

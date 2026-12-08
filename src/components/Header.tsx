@@ -24,7 +24,7 @@ export default function Header() {
         switchLocaleHref={locale === 'en' ? '/bn' : '/en'}
       />
 
-      <div className="hidden items-center gap-3 md:flex">
+      <div className="hidden items-center gap-3 pt-2 md:flex">
         <div className="flex items-center gap-2">
           <button
             type="button"

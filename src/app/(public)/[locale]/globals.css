@@ -18,9 +18,9 @@
   --subtle: #4b5563;
   --rule: #d4d4d8;
   --divider: #b0aeae;
-  --panel: #f3f4f6;
+  /*--panel: #f3f4f6;*/
   --highlight: #ffffff;
-  --heavy: #000000;
+  --heavy: #171a20;
   --font-bn-heading: 'bn-heading';
   color-scheme: light;
 }
@@ -31,9 +31,9 @@
   --subtle: #d1d5db;
   --rule: #2b2f36;
   --divider: #2b2f36;
-  --panel: #171a20;
+  /*--panel: #171a20;*/
   --highlight: #0f1115;
-  --heavy: #000000;
+  --heavy: #f3f4f6;
   color-scheme: dark;
 }
 body {
