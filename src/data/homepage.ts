@@ -261,7 +261,16 @@ export const footer = {
     title: 'SHARE & READ',
     text: 'Copyleft Marxist essays for critical study and collective discussion. Read, share, and keep ideas in circulation.',
   },
-  copyright: '© 2026 Naya Antarjatik Prakashani',
+  copyright: '🄯 2026 Naya Antarjatik Prakashani',
   legal: ['Contact Us', 'Work With Us', 'Privacy', 'Sitemap', 'Help', 'Site feedback'],
-  credit: 'Made With ♥ by @devadvist',
+  contentLicense: {
+    label: 'Text: CC BY-SA 4.0 unless otherwise noted',
+    href: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  sourceCode: {
+    label: 'Source code (AGPL-3.0)',
+    href: 'https://github.com/devolskii/blpi-v3',
+  },
+  credit: 'Made With ☭ by @devolskii',
+  link: 'https://github.com/devolskii',
 };

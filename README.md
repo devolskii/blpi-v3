@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# International Path
 
-## Getting Started
+A bilingual (English and Bengali) website for Marxist essays, analysis and
+classics, published by Naya Antarjatik Prakashani.
 
-First, run the development server:
+## Stack
+
+- [Next.js](https://nextjs.org) 16 (App Router) and React 19
+- [Sanity](https://www.sanity.io) for content, with the Studio embedded at `/studio`
+- [next-intl](https://next-intl.dev) for routing and translations (`en`, `bn`)
+- [Tailwind CSS](https://tailwindcss.com) 4
+
+## Getting started
+
+Create a `.env` file with your Sanity project details:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+NEXT_PUBLIC_SANITY_PROJECT_ID=your-project-id
+NEXT_PUBLIC_SANITY_DATASET=production
+NEXT_PUBLIC_SANITY_API_VERSION=2026-10-17 # optional
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then install dependencies and start the dev server:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The site runs at [http://localhost:3000](http://localhost:3000) and the Studio at
+[http://localhost:3000/studio](http://localhost:3000/studio).
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Command                  | What it does                              |
+| ------------------------ | ----------------------------------------- |
+| `npm run dev`            | Start the development server              |
+| `npm run build`          | Build for production                      |
+| `npm run start`          | Serve the production build                |
+| `npm run lint`           | Run ESLint                                |
+| `npm run format`         | Format the code with Prettier             |
+| `npm run schema:extract` | Extract the Sanity schema                 |
+| `npm run typegen`        | Generate TypeScript types from the schema |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```txt
+messages/          UI translations (en.json, bn.json)
+public/images/     Static images
+src/app/           Routes: (public)/[locale] for the site, studio/ for Sanity Studio
+src/components/    React components
+src/data/          Static homepage content
+src/i18n/          Locale routing and request config
+src/sanity/        Sanity client, schema types and Studio structure
+```
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project is copyleft, under two licenses:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| What                                                                                | License                                                             | File                                   |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------- |
+| Source code                                                                         | [GNU AGPL-3.0-or-later](https://www.gnu.org/licenses/agpl-3.0.html) | [`LICENSE`](./LICENSE)                 |
+| Written content (articles, essays, site copy, translations), unless otherwise noted | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)     | [`LICENSE-CONTENT`](./LICENSE-CONTENT) |
+
+**Images are not covered.** Images in the Sanity media
+library come from third parties and remain the property of their respective
+owners. They are not licensed under either license above.
+
+### Code
+
+Copyright (C) 2026 Debol Mondal
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the [GNU Affero General Public License](./LICENSE) for
+more details.
+
+If you run a modified version of this site on a server, the AGPL requires you to
+offer its users the corresponding source code.
+
+### Content
+
+Copyright (C) 2026 Naya Antarjatik Prakashani
+
+Unless otherwise noted, written content is licensed under the Creative Commons Attribution-ShareAlike
+4.0 International License. You may share and adapt it, including commercially,
+as long as you give credit and release your adaptations under the same license.

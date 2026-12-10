@@ -73,7 +73,16 @@ export default function Footer() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule/35 pt-2 font-sans text-[9px] text-soft">
-        <span>{footer.copyright}</span>
+        <span>
+          {footer.copyright} ·{' '}
+          <a href={footer.contentLicense.href} rel="license noopener" target="_blank">
+            {footer.contentLicense.label}
+          </a>{' '}
+          ·{' '}
+          <a href={footer.sourceCode.href} rel="noopener" target="_blank">
+            {footer.sourceCode.label}
+          </a>
+        </span>
         <ul className="flex flex-wrap gap-4">
           {footer.legal.map((label) => (
             <li key={label}>
@@ -81,7 +90,9 @@ export default function Footer() {
             </li>
           ))}
         </ul>
-        <span>{footer.credit}</span>
+        <a href={footer.link} rel="author noopener" target="_blank">
+          {footer.credit}
+        </a>
       </div>
     </footer>
   );
