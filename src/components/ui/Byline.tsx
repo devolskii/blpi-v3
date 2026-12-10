@@ -1,4 +1,5 @@
 import type { Author } from '@/data/homepage';
+import { useTranslations } from 'next-intl';
 import Img from './Img';
 
 type BylineProps = {
@@ -9,6 +10,7 @@ type BylineProps = {
 };
 
 export default function Byline({ author, date, size, className = '' }: BylineProps) {
+  const t = useTranslations();
   const avatar =
     size === 'lg' ? 'h-11 w-10 md:size-12 lg:size-20' : 'h-11 w-10 md:h-8 md:w-7 lg:h-11 lg:w-10';
   return (
@@ -20,7 +22,7 @@ export default function Byline({ author, date, size, className = '' }: BylinePro
         <div
           className={`${size === 'lg' ? 'text-base md:text-sm lg:text-lg' : 'text-base md:text-[11px] lg:text-sm'} text-foreground`}
         >
-          By {author.name}
+          {t('byline', { name: author.name })}
         </div>
         {date && (
           <div

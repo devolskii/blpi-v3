@@ -18,9 +18,29 @@ import {
   sidebar,
   splitFeatures,
 } from '@/data/homepage';
+import { getHomepage } from '@/sanity/lib/homepage';
 
-export default function Home() {
+type HomeProps = {
+  params: Promise<{ locale: string }>;
+};
+
+export default async function Home({ params }: HomeProps) {
+  const { locale } = await params;
+  const cms = await getHomepage(locale);
   const [recruit, subscribe] = leftColumn.campaigns;
+
+  // Sections not yet filled in Studio keep using the static placeholder data.
+  const lead = cms.lead
+    ? {
+        ...cms.lead,
+        kicker: cms.lead.kicker ?? '',
+        deck: cms.lead.deck ?? '',
+        image: cms.lead.image ?? '',
+        date: cms.lead.date ?? '',
+        related: cms.lead.related.length ? cms.lead.related : leadStory.related,
+      }
+    : leadStory;
+  const primaryFeature = cms.primaryFeature ?? centerColumn.gramsci;
 
   return (
     <>
@@ -28,7 +48,7 @@ export default function Home() {
       <main className="mx-auto flex w-full max-w-[1620px] flex-col gap-8 px-5 pb-8 pt-6 md:gap-6 md:px-15 md:py-5 2xl:px-0">
         <div className="flex flex-col gap-6 md:grid md:gap-x-5 md:gap-y-4 md:grid-cols-[minmax(0,0.78fr)_minmax(0,1.57fr)_minmax(0,1fr)] md:grid-rows-[minmax(0,0.65fr)_minmax(0,3fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)] lg:grid-rows-[minmax(0,0.94fr)_minmax(0,3fr)] lg:gap-x-7.5">
           <div className="order-1 md:order-none md:col-span-2">
-            <LeadStory {...leadStory} />
+            <LeadStory {...lead} />
             <Divider className="mt-3 max-md:hidden" />
           </div>
 
@@ -62,7 +82,7 @@ export default function Home() {
 
           <div className="relative flex min-w-0 flex-col gap-2 max-md:contents md:before:absolute md:before:inset-y-0 md:before:-left-2.5 md:before:w-px md:before:bg-rule lg:before:-left-[15px]">
             <ArticleFeature
-              article={centerColumn.gramsci}
+              article={primaryFeature}
               layout="split-row"
               imageClassName="aspect-[780/433]"
               className="max-md:order-2"

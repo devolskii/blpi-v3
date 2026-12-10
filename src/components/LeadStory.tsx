@@ -13,7 +13,7 @@ type LeadStoryProps = {
   href: string;
   deck: string;
   image: string;
-  author: Author;
+  author?: Author;
   date: string;
   related: Article[];
 };
@@ -35,16 +35,23 @@ export default function LeadStory({
           <p className="font-sans text-[13px] text-muted md:text-foreground lg:text-base">
             {kicker}
           </p>
-          <h2 className="mt-4 font-heading text-[36px] leading-[1.14] md:mt-0 md:text-[25px] md:leading-[1.35] lg:text-[36px] lg:leading-[1.49]">
+          <h2 className="mt-4 font-heading text-[36px] leading-[1.14] md:mt-0 md:text-[25px] md:leading-[1.35] lg:text-[36px] lg:leading-[1.49] bn:text-[28px] md:bn:text-[20px] lg:bn:text-[28px]">
             <Link href={href}>
               <Highlight className="bg-background">{title}</Highlight>
             </Link>
           </h2>
           <div className="md:max-w-37 lg:max-w-54">
-            <p className="mt-4 bg-background font-serif text-[19px] italic leading-[1.20] md:mt-2 md:text-[10px] md:leading-[1.24] lg:mt-5 lg:text-lg lg:leading-snug">
+            <p className="mt-4 bg-background font-serif text-[19px] leading-[1.20] md:mt-2 md:text-[10px] md:leading-[1.24] lg:mt-5 lg:text-lg lg:leading-snug">
               {deck}
             </p>
-            <Byline author={author} date={date} size="sm" className="mt-4 bg-background md:mt-3" />
+            {author && (
+              <Byline
+                author={author}
+                date={date}
+                size="sm"
+                className="mt-4 bg-background md:mt-3"
+              />
+            )}
           </div>
         </div>
       </div>
@@ -61,20 +68,20 @@ export default function LeadStory({
 
       <Divider className="md:hidden" />
 
-      <ul className="z-10 grid grid-cols-1 gap-4 bg-background md:grid-cols-3 md:gap-3 md:col-span-2 md:row-start-2 md:absolute md:left-0 md:top-[-115] md:h-29 md:w-100 md:gap-x-2 md:pr-3 md:pt-2 lg:absolute lg:left-0 lg:top-[-215] lg:h-54 lg:w-150 lg:gap-x-2 lg:pr-3 lg:pt-2">
+      <ul className="z-10 grid grid-cols-1 gap-4 bg-background md:grid-cols-3 md:gap-3 md:col-span-2 md:row-start-2 md:absolute md:left-0 md:top-[-115] md:h-29 md:w-100 md:gap-x-2 md:pr-3 md:pt-2 lg:absolute lg:left-0 lg:top-[-215] lg:h-54 lg:w-150 lg:gap-x-2 lg:pr-2 lg:pt-2">
         {related.map((item) => (
-          <li key={item.href}>
+          <li key={item.href} className="md:min-h-0">
             <Link
               href={item.href}
-              className="flex items-center gap-4 overflow-clip max-md:flex-row-reverse md:flex-col md:items-stretch md:justify-between md:gap-2 lg:h-49 lg:gap-0"
+              className="flex items-center gap-4 overflow-clip max-md:flex-row-reverse md:h-full md:flex-col md:items-stretch md:justify-end md:gap-2 lg:gap-0"
             >
-              <p className="flex-1 font-heading text-xl leading-[1.2] md:text-[9px] md:leading-[1.15] lg:min-h-12 lg:text-sm lg:leading-normal">
+              <p className="line-clamp-2 flex-1 md:flex-none font-heading text-xl leading-[1.2] md:text-[9px] md:leading-[1.15] lg:min-h-12 lg:text-sm lg:leading-normal">
                 {item.title}
               </p>
               <Img
                 src={item.image}
                 alt=""
-                className="aspect-4/3 w-[104px] shrink-0 md:aspect-7/4 md:w-full lg:mt-2.5 lg:aspect-7/5"
+                className="aspect-4/3 w-[104px] shrink-0 md:aspect-auto md:min-h-0 md:w-full md:flex-1 md:shrink lg:mt-2.5"
               />
             </Link>
           </li>

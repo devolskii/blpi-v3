@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant bn (&:where(html[lang='bn'] *));
 
 @font-face {
   font-family: 'bn-heading';

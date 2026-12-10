@@ -27,7 +27,7 @@ export default function ArticleFeature({
             <Link href={href}>{title}</Link>
           </h3>
           {deck && (
-            <p className="font-serif text-[19px] italic leading-[1.35] md:mt-2 md:text-sm md:not-italic md:leading-snug lg:mt-3 lg:text-lg">
+            <p className="font-serif text-[19px] leading-[1.35] md:mt-2 md:text-sm md:leading-snug lg:mt-3 lg:text-lg">
               {deck}
             </p>
           )}
@@ -55,7 +55,7 @@ export default function ArticleFeature({
           <div className="flex gap-3">
             <div className="grow-10">
               {deck && (
-                <p className="font-serif text-[19px] italic leading-[1.35] md:mt-2 md:text-lg md:not-italic md:leading-snug lg:text-2xl">
+                <p className="font-serif text-[19px] leading-[1.35] md:mt-2 md:text-lg md:leading-snug lg:text-2xl">
                   {deck}
                 </p>
               )}
@@ -83,7 +83,7 @@ export default function ArticleFeature({
           <Link href={href}>{title}</Link>
         </h3>
         {deck && (
-          <p className="font-serif text-[19px] italic leading-[1.35] md:mt-2 md:text-lg md:not-italic md:leading-snug lg:text-2xl">
+          <p className="font-serif text-[19px] leading-[1.35] md:mt-2 md:text-lg md:leading-snug lg:text-2xl">
             {deck}
           </p>
         )}
