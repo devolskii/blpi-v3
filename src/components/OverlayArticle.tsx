@@ -10,6 +10,8 @@ type OverlayArticleProps = {
   titleClassName?: string;
   imageClassName?: string;
   tone?: 'light' | 'dark';
+  /** Where the headline sits on the photograph from md up (light tone only). */
+  align?: 'top' | 'bottom';
   className?: string;
 };
 
@@ -18,9 +20,10 @@ export default function OverlayArticle({
   href,
   image,
   deck,
-  titleClassName = 'text-[26px]',
-  imageClassName = 'aspect-[7/5]',
+  titleClassName = '',
+  imageClassName = 'aspect-7/5',
   tone = 'light',
+  align = 'top',
   className = '',
 }: OverlayArticleProps) {
   const dark = tone === 'dark';
@@ -28,19 +31,27 @@ export default function OverlayArticle({
     <article className={`relative overflow-hidden ${className}`}>
       <Img src={image} alt="" className={`w-full ${imageClassName}`} />
       <div
-        className={`flex flex-col md:absolute md:inset-0 md:px-0 ${
+        className={`flex flex-col md:absolute md:inset-0 ${
           dark
-            ? 'absolute inset-0 items-center justify-end p-6 text-center text-white md:justify-center md:p-0'
-            : 'items-start pt-3 md:pt-0'
+            ? 'absolute inset-0 items-center justify-end px-6 pb-7 text-center text-white md:justify-center md:p-2.5 2xl:p-0'
+            : `items-start pt-3 md:pt-0 ${align === 'bottom' ? 'md:justify-end md:pb-2' : ''}`
         }`}
       >
-        <div className={dark ? 'flex flex-col items-center gap-6 bg-black/50 p-3 md:contents' : ''}>
+        <div
+          className={
+            dark
+              ? 'flex flex-col items-center gap-6 bg-black/50 p-3 md:gap-5 md:bg-black/70 md:p-2 2xl:contents'
+              : ''
+          }
+        >
           <h3
-            className={`max-w-full font-heading text-[28px] leading-[1.18] md:leading-[1.48] ${titleClassName}`}
+            className={`max-w-full font-heading text-[28px] leading-[1.14] md:leading-[1.4] ${
+              dark ? 'max-md:leading-[1.18] 2xl:mx-7 2xl:leading-[1.4]' : ''
+            } ${titleClassName}`}
           >
             <Link href={href}>
               {dark ? (
-                <Highlight className="max-md:bg-transparent bg-black/60">{title}</Highlight>
+                <Highlight className="2xl:bg-black/60">{title}</Highlight>
               ) : (
                 <Highlight className="bg-background max-md:p-0">{title}</Highlight>
               )}
@@ -49,7 +60,9 @@ export default function OverlayArticle({
 
           {deck && (
             <p
-              className={`max-w-full whitespace-pre-line font-serif text-lg leading-[1.35] wrap-break-word md:mt-3 md:px-2 md:text-[13px] md:leading-snug lg:mt-4 lg:text-[17px] ${dark ? 'bg-black/60 text-[#d1d5db] max-md:bg-transparent md:text-white' : 'text-subtle'}`}
+              className={`max-w-full whitespace-pre-line font-serif text-lg leading-[1.35] wrap-break-word md:text-[13px] md:leading-[1.22] 2xl:mt-10 2xl:text-[17px] 2xl:leading-normal ${
+                dark ? 'text-white 2xl:bg-black/60' : 'text-subtle'
+              }`}
             >
               {deck}
             </p>

@@ -22,5 +22,14 @@
     "latest": "Latest Edition",
     "title": "International Path"
   },
-  "byline": "By {name}"
+  "byline": "By {name}",
+  "post": {
+    "toc": "Table of Contents",
+    "close": "Close",
+    "comments": "Comments",
+    "commentPlaceholder": "Leave a Comment...",
+    "submit": "Submit",
+    "moreLikeThis": "More Like This ...",
+    "next": "Next stories"
+  }
 }

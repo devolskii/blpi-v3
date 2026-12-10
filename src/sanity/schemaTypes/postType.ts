@@ -1,6 +1,6 @@
 // src/sanity/schemaTypes/postType.ts
 import { defineType, defineField, defineArrayMember } from 'sanity';
-import { BookIcon, ImageIcon, ImagesIcon, BlockquoteIcon } from '@sanity/icons';
+import { BellIcon, BlockquoteIcon, BookIcon, ImageIcon, ImagesIcon } from '@sanity/icons';
 import { isUniquePerLanguage } from '../lib/isUniquePerLanguage';
 
 export const postType = defineType({
@@ -183,6 +183,33 @@ export const postType = defineType({
           ],
           preview: {
             select: { title: 'quote' },
+          },
+        }),
+        // A block of rallying slogans, e.g. "Long live the Socialist Revolution!"
+        defineArrayMember({
+          type: 'object',
+          name: 'slogans',
+          title: 'Slogans',
+          icon: BellIcon,
+          fields: [
+            defineField({
+              name: 'items',
+              title: 'Slogans',
+              description: 'One slogan per entry. They are shown in this order.',
+              type: 'array',
+              of: [defineArrayMember({ type: 'string' })],
+              validation: (Rule) => Rule.required().min(1),
+            }),
+          ],
+          preview: {
+            select: { items: 'items' },
+            prepare({ items }) {
+              const list = Array.isArray(items) ? items : [];
+              return {
+                title: list[0] || 'Slogans',
+                subtitle: `Slogans (${list.length})`,
+              };
+            },
           },
         }),
       ],

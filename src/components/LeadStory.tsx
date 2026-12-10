@@ -29,60 +29,52 @@ export default function LeadStory({
   related,
 }: LeadStoryProps) {
   return (
-    <section className="relative grid gap-x-4 gap-y-4 md:grid-cols-[148px_minmax(0,1fr)] lg:h-157 lg:grid-cols-[1fr_4.5fr] lg:gap-x-2.5 lg:gap-y-0">
-      <div className="relative z-10 md:col-start-1 md:row-start-1">
-        <div className="md:absolute md:left-0 md:top-0 md:w-105 lg:w-107.5">
-          <p className="font-sans text-[13px] text-muted md:text-foreground lg:text-base">
-            {kicker}
+    <section className="relative flex flex-col gap-4 md:grid md:grid-cols-[minmax(0,1fr)_77%] md:gap-4 2xl:grid-cols-[minmax(0,1fr)_minmax(0,4.17fr)] 2xl:gap-x-2.5 2xl:gap-y-0">
+      {/* Editorial column: from md up the headline runs out over the photograph. */}
+      <div className="relative z-10 flex flex-col gap-4 md:col-start-1 md:row-start-1 md:gap-0 2xl:pl-[5px]">
+        <p className="font-sans text-[13px] text-foreground md:flex md:h-7 md:items-center md:whitespace-nowrap 2xl:h-5 2xl:text-base">
+          {kicker}
+        </p>
+        <h2 className="font-heading text-[36px] leading-[1.14] md:mt-4 md:w-[421px] md:leading-[1.36] 2xl:mt-[7px] 2xl:w-[440px] 2xl:leading-[1.35] bn:text-[28px]">
+          <Link href={href}>
+            <Highlight className="bg-background">{title}</Highlight>
+          </Link>
+        </h2>
+        <div className="flex flex-col gap-4 md:mt-3 md:w-[148px] md:gap-3 2xl:mt-2 2xl:w-[222px] 2xl:gap-2">
+          <p className="font-serif text-[19px] leading-[1.35] md:text-[13px] md:leading-[1.24] 2xl:text-lg 2xl:leading-[1.22]">
+            {deck}
           </p>
-          <h2 className="mt-4 font-heading text-[36px] leading-[1.14] md:mt-0 md:text-[25px] md:leading-[1.35] lg:text-[36px] lg:leading-[1.49] bn:text-[28px] md:bn:text-[20px] lg:bn:text-[28px]">
-            <Link href={href}>
-              <Highlight className="bg-background">{title}</Highlight>
-            </Link>
-          </h2>
-          <div className="md:max-w-37 lg:max-w-54">
-            <p className="mt-4 bg-background font-serif text-[19px] leading-[1.20] md:mt-2 md:text-[10px] md:leading-[1.24] lg:mt-5 lg:text-lg lg:leading-snug">
-              {deck}
-            </p>
-            {author && (
-              <Byline
-                author={author}
-                date={date}
-                size="sm"
-                className="mt-4 bg-background md:mt-3"
-              />
-            )}
-          </div>
+          {author && <Byline author={author} date={date} size="sm" />}
         </div>
       </div>
 
-      <div className="flex flex-col gap-2.5 md:col-start-2 md:row-start-1 lg:col-start-2">
+      <div className="flex flex-col gap-4 md:col-start-2 md:row-start-1 2xl:gap-[11px]">
         <ShareBar
           actions={shareActions}
-          className="order-2 max-md:justify-between max-md:gap-0 md:order-none"
+          className="order-2 max-md:justify-between max-md:gap-0 md:order-none md:h-7 md:gap-[17px] 2xl:h-5"
         />
-        <div className="relative aspect-73/48 overflow-hidden max-md:order-1 lg:aspect-952/590">
-          <Img src={image} alt={title} className="absolute inset-0 size-full" />
+        <div className="relative aspect-952/626 overflow-hidden md:aspect-100/66 2xl:aspect-960/515">
+          <Img src={image} alt={title} eager className="absolute inset-0 size-full" />
         </div>
       </div>
 
       <Divider className="md:hidden" />
 
-      <ul className="z-10 grid grid-cols-1 gap-4 bg-background md:grid-cols-3 md:gap-3 md:col-span-2 md:row-start-2 md:absolute md:left-0 md:top-[-115] md:h-29 md:w-100 md:gap-x-2 md:pr-3 md:pt-2 lg:absolute lg:left-0 lg:top-[-215] lg:h-54 lg:w-150 lg:gap-x-2 lg:pr-2 lg:pt-2">
+      <ul className="z-10 flex flex-col gap-4 bg-background md:col-span-2 md:grid md:grid-cols-3 md:gap-3 2xl:absolute 2xl:bottom-0 2xl:left-0 2xl:w-[454px] 2xl:gap-[5px] 2xl:px-[5px] 2xl:pt-[5px]">
         {related.map((item) => (
-          <li key={item.href} className="md:min-h-0">
+          <li key={item.href}>
             <Link
               href={item.href}
-              className="flex items-center gap-4 overflow-clip max-md:flex-row-reverse md:h-full md:flex-col md:items-stretch md:justify-end md:gap-2 lg:gap-0"
+              className="flex items-center gap-4 md:flex-col md:items-stretch md:gap-2 2xl:gap-2.5"
             >
-              <p className="line-clamp-2 flex-1 md:flex-none font-heading text-xl leading-[1.2] md:text-[9px] md:leading-[1.15] lg:min-h-12 lg:text-sm lg:leading-normal">
-                {item.title}
-              </p>
               <Img
                 src={item.image}
                 alt=""
-                className="aspect-4/3 w-[104px] shrink-0 md:aspect-auto md:min-h-0 md:w-full md:flex-1 md:shrink lg:mt-2.5"
+                className="h-[78px] w-[104px] shrink-0 md:order-2 md:aspect-7/4 md:h-auto md:w-full 2xl:aspect-141/105"
               />
+              <p className="line-clamp-2 flex-1 font-heading text-xl leading-[1.2] md:text-[17px] md:leading-[1.15] 2xl:text-xs 2xl:leading-[1.33]">
+                {item.title}
+              </p>
             </Link>
           </li>
         ))}

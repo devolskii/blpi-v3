@@ -47,7 +47,7 @@ export default function MobileMasthead({
         <div className="flex h-11 items-center gap-3 min-[400px]:gap-[15px]">
           <button
             type="button"
-            className="h-[22px] whitespace-nowrap border border-foreground px-3 font-sans text-[13px] font-bold leading-none"
+            className="min-h-[22px] shrink-0 whitespace-nowrap border border-foreground px-3 py-0.5 font-sans text-[13px] font-bold leading-none"
           >
             {latestLabel}
           </button>

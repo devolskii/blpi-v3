@@ -35,7 +35,7 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
       onClick={toggle}
       className={`relative z-10 cursor-pointer ${className}`}
     >
-      <Icon className="size-[22px] lg:size-[30px]" />
+      <Icon className="size-[22px] 2xl:size-[30px]" />
     </button>
   );
 }

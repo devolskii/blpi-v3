@@ -9,20 +9,23 @@ type FeatureBannerProps = {
   image: string;
 };
 
+/** Mobile: headline, deck, then the photo. From md up the text sits on the photo. */
 export default function FeatureBanner({ title, href, deck, image }: FeatureBannerProps) {
   return (
-    <section className="relative aspect-[1620/1080] overflow-hidden">
-      <Img src={image} alt={title} className="absolute inset-0 size-full" />
-      <div className="relative flex flex-col items-start gap-6 pt-10">
-        <h2 className="font-heading text-[40px] leading-tight md:text-[86px]">
-          <Link href={href}>
-            <Highlight className="bg-highlight">{title}</Highlight>
-          </Link>
-        </h2>
-        <p className="max-w-[833px] font-heading text-xl leading-tight md:text-[31px]">
-          <Highlight className="bg-highlight">{deck}</Highlight>
-        </p>
-      </div>
+    <section className="relative flex flex-col gap-4 overflow-hidden md:aspect-1620/1080 md:gap-4 md:pt-7 2xl:gap-6 2xl:pt-10">
+      <Img
+        src={image}
+        alt={title}
+        className="order-3 aspect-1459/973 w-full md:absolute md:inset-0 md:size-full md:aspect-auto"
+      />
+      <h2 className="relative font-heading text-[38px] leading-[1.14] md:text-[50px] md:leading-[1.3] 2xl:text-[86px] 2xl:leading-[1.3]">
+        <Link href={href}>
+          <Highlight className="md:bg-highlight md:pr-2.5">{title}</Highlight>
+        </Link>
+      </h2>
+      <p className="relative font-serif text-[19px] leading-[1.35] md:max-w-[560px] md:font-heading md:text-[22px] md:leading-[1.4] 2xl:max-w-[833px] 2xl:text-[31px] 2xl:leading-[1.3]">
+        <Highlight className="md:bg-highlight md:pr-2">{deck}</Highlight>
+      </p>
     </section>
   );
 }

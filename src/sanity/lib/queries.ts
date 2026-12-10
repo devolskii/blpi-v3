@@ -28,3 +28,19 @@ export const HOMEPAGE_QUERY = defineQuery(`
     }
   }
 `);
+
+export const POST_QUERY = defineQuery(`
+  *[_type == "post" && language == $locale && slug.current == $slug][0]{
+    ${postCard},
+    "categoryIds": categories[]._ref,
+    content
+  }
+`);
+
+// Posts in the same language, ranked by how many categories they share with the current one.
+export const RELATED_POSTS_QUERY = defineQuery(`
+  *[_type == "post" && language == $locale && _id != $id && defined(slug.current)]
+    | order(count((categories[]._ref)[@ in $categoryIds]) desc, date desc)[0...6]{
+      ${postCard}
+    }
+`);

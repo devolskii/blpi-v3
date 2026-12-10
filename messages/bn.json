@@ -22,5 +22,14 @@
     "latest": "সর্বশেষ সংস্করণ",
     "title": "আন্তর্জাতিক পথ"
   },
-  "byline": "{name}"
+  "byline": "{name}",
+  "post": {
+    "toc": "সূচিপত্র",
+    "close": "বন্ধ করুন",
+    "comments": "মন্তব্য",
+    "commentPlaceholder": "মন্তব্য লিখুন...",
+    "submit": "জমা দিন",
+    "moreLikeThis": "এরকম আরও ...",
+    "next": "পরের লেখাগুলি"
+  }
 }
