@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from '@/i18n/navigation';
 import type { TocEntry } from '@/sanity/lib/post';
 
 type TocProps = {
@@ -76,10 +77,10 @@ export function TableOfContents({ entries, label }: TocProps) {
 }
 
 /**
- * Phones and tablets: once the masthead scrolls away, a bar pins to the top with the
- * headline and a button that opens the contents as a dropdown.
+ * The article headline. On phones and tablets it sticks to the top once scrolled past,
+ * collapsing into a slim bar with the logo, the truncated title and a contents dropdown.
  */
-export function PinnedArticleHeader({
+export function StickyTitle({
   entries,
   label,
   title,
@@ -88,14 +89,23 @@ export function PinnedArticleHeader({
   const active = useActiveHeading(entries);
   const [pinned, setPinned] = useState(false);
   const [open, setOpen] = useState(false);
+  // Full headline height, held while collapsed so the text below doesn't jump.
+  const [restHeight, setRestHeight] = useState<number>();
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const start = document.getElementById('article-start');
-    if (!start) return;
-    const observer = new IntersectionObserver(([entry]) =>
-      setPinned(entry.boundingClientRect.top < 0 && !entry.isIntersecting),
-    );
-    observer.observe(start);
+    const sentinel = sentinelRef.current;
+    if (!sentinel) return;
+    let wasPinned = false;
+    const observer = new IntersectionObserver(([entry]) => {
+      const next = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      if (next && !wasPinned) setRestHeight(wrapperRef.current?.offsetHeight);
+      if (!next) setOpen(false);
+      wasPinned = next;
+      setPinned(next);
+    });
+    observer.observe(sentinel);
     return () => observer.disconnect();
   }, []);
 
@@ -106,76 +116,115 @@ export function PinnedArticleHeader({
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  if (!pinned) return null;
-
   return (
-    <div className="fixed inset-x-0 top-0 z-40 lg:hidden">
-      <div className="mx-auto flex h-14 max-w-[834px] items-center gap-4 border-b-2 border-heavy bg-background px-5 md:px-[42px]">
-        <p className="min-w-0 flex-1 truncate font-heading text-[17px] text-foreground">{title}</p>
-        {entries.length > 0 && (
-          <button
-            type="button"
-            aria-label={label}
-            aria-expanded={open}
-            aria-controls="toc-dropdown"
-            onClick={() => setOpen((v) => !v)}
-            className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded"
+    <>
+      <div ref={sentinelRef} aria-hidden className="-mb-px h-px" />
+      <div
+        ref={wrapperRef}
+        style={{ minHeight: pinned ? restHeight : undefined }}
+        className="relative z-40 lg:static"
+      >
+        <div
+          className={`flex items-center ${
+            pinned
+              ? 'max-lg:fixed max-lg:inset-x-0 max-lg:top-0 max-lg:h-[42px] max-lg:gap-x-3 max-lg:border-b-2 max-lg:border-heavy max-lg:bg-background max-lg:px-2 md:max-lg:px-[max(30px,calc(50vw-387px))]'
+              : ''
+          }`}
+        >
+          <Link
+            href="/"
+            aria-label="Home"
+            aria-hidden={!pinned}
+            tabIndex={pinned ? undefined : -1}
+            className={`shrink-0 overflow-hidden transition-all duration-300 ease-out motion-reduce:transition-none lg:hidden ${
+              pinned ? 'w-[25px] opacity-100' : 'pointer-events-none w-0 opacity-0'
+            }`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icons/toc.svg" alt="" width={26} height={26} className="dark:invert" />
-          </button>
+            <img
+              src="/icons/logo.svg"
+              alt=""
+              width={25}
+              height={25}
+              className="max-w-none brightness-0 dark:invert"
+            />
+          </Link>
+
+          <h1
+            className={`min-w-0 flex-1 font-heading text-[36px] leading-[41px] text-foreground text-balance transition-all duration-300 ease-out motion-reduce:transition-none md:text-[52px] md:leading-[54px] md:tracking-[-0.8px] bn:text-[30px] bn:leading-[1.3] md:bn:text-[42px] md:bn:tracking-normal ${
+              pinned
+                ? 'max-lg:truncate max-lg:text-[16px]! max-lg:leading-10! max-lg:tracking-normal!'
+                : ''
+            }`}
+          >
+            {title}
+          </h1>
+
+          {pinned && entries.length > 0 && (
+            <button
+              type="button"
+              aria-label={label}
+              aria-expanded={open}
+              aria-controls="toc-dropdown"
+              onClick={() => setOpen((v) => !v)}
+              className="flex size-10 shrink-0 cursor-pointer items-center justify-center lg:hidden"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/icons/toc.svg" alt="" width={24} height={24} className="dark:invert" />
+            </button>
+          )}
+        </div>
+
+        {open && (
+          <>
+            <button
+              type="button"
+              aria-label={closeLabel}
+              tabIndex={-1}
+              onClick={() => setOpen(false)}
+              className="fixed inset-0 top-[42px] cursor-default lg:hidden"
+            />
+            <nav
+              id="toc-dropdown"
+              aria-label={label}
+              className="fixed right-5 top-11 md:right-[max(42px,calc(50vw-375px))] max-h-[calc(100dvh-4rem)] w-[min(300px,calc(100vw-40px))] overflow-y-auto border border-rule bg-background px-[15px] pb-4 lg:hidden"
+            >
+              <div className="flex items-center justify-between">
+                <h2 className="py-4 font-serif text-[18px] italic leading-6 text-foreground">
+                  {label}
+                </h2>
+                <button
+                  type="button"
+                  aria-label={closeLabel}
+                  onClick={() => setOpen(false)}
+                  className="-mr-3 flex size-11 cursor-pointer items-center justify-center font-serif text-[28px] italic text-foreground"
+                >
+                  ×
+                </button>
+              </div>
+              <ol>
+                {entries.map((entry) => (
+                  <li key={entry.id}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpen(false);
+                        jumpTo(entry.id);
+                      }}
+                      aria-current={active === entry.id ? 'location' : undefined}
+                      className={`flex min-h-11 w-full cursor-pointer items-center py-2.5 text-left font-serif text-[18px] leading-6 text-foreground ${
+                        active === entry.id ? 'font-bold' : ''
+                      }`}
+                    >
+                      {entry.text}
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </>
         )}
       </div>
-
-      {open && (
-        <>
-          <button
-            type="button"
-            aria-label={closeLabel}
-            tabIndex={-1}
-            onClick={() => setOpen(false)}
-            className="fixed inset-0 top-14 cursor-default"
-          />
-          <nav
-            id="toc-dropdown"
-            aria-label={label}
-            className="absolute right-5 top-16 max-h-[calc(100dvh-5rem)] w-[min(300px,calc(100vw-40px))] overflow-y-auto border border-rule bg-background px-[15px] pb-4 md:right-[42px]"
-          >
-            <div className="flex items-center justify-between">
-              <h2 className="py-4 font-serif text-[18px] italic leading-6 text-foreground">
-                {label}
-              </h2>
-              <button
-                type="button"
-                aria-label={closeLabel}
-                onClick={() => setOpen(false)}
-                className="-mr-3 flex size-11 cursor-pointer items-center justify-center font-serif text-[28px] italic text-foreground"
-              >
-                ×
-              </button>
-            </div>
-            <ol>
-              {entries.map((entry) => (
-                <li key={entry.id}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setOpen(false);
-                      jumpTo(entry.id);
-                    }}
-                    aria-current={active === entry.id ? 'location' : undefined}
-                    className={`flex min-h-11 w-full cursor-pointer items-center py-2.5 text-left font-serif text-[18px] leading-6 text-foreground ${
-                      active === entry.id ? 'font-bold' : ''
-                    }`}
-                  >
-                    {entry.text}
-                  </button>
-                </li>
-              ))}
-            </ol>
-          </nav>
-        </>
-      )}
-    </div>
+    </>
   );
 }

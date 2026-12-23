@@ -19,6 +19,7 @@
     "@sanity/vision": "^5.31.2",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
+    "hyphen": "^1.14.1",
     "next": "16.4.6",
     "next-intl": "^4.14.9",
     "next-sanity": "^13.3.4",
@@ -30,6 +31,7 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
+    "@types/hyphen": "^1.14.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
