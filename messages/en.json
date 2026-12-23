@@ -20,7 +20,8 @@
       "videos": "Videos"
     },
     "latest": "Latest Edition",
-    "title": "International Path"
+    "title": "International Path",
+    "backToTop": "Back to top"
   },
   "byline": "By {name}",
   "post": {
