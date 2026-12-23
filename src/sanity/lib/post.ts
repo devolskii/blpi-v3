@@ -2,6 +2,7 @@ import type { PortableTextBlock } from 'next-sanity';
 import { toPlainText } from 'next-sanity';
 import type { Article } from '@/data/homepage';
 import { client } from './client';
+import { hyphenateBesideImages } from './hyphenate';
 import { toArticle, type PostCard } from './mappers';
 import { POST_QUERY, RELATED_POSTS_QUERY } from './queries';
 
@@ -89,7 +90,7 @@ export async function getPost(locale: string, slug: string) {
   return {
     article: toArticle(post, locale, 1600)!,
     kicker: [post.category?.trim(), post.topic?.trim()].filter(Boolean).join(' / '),
-    spreads: splitIntoSpreads(blocks),
+    spreads: hyphenateBesideImages(splitIntoSpreads(blocks), locale),
     headingIds,
     endnoteNumbers,
     toc,
