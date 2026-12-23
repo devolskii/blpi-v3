@@ -15,7 +15,7 @@ const imageSrc = (value: SanityImageSource, width: number) =>
 // Justified, with hyphenation so narrow columns don't open wide gaps between words.
 const paragraph = 'mb-5 text-justify hyphens-auto md:mb-3';
 const heading =
-  'mb-3.5 font-serif text-[20px] font-bold leading-[26px] text-foreground break-after-avoid scroll-mt-20 md:mb-3 md:text-[26px] md:leading-[32px] lg:scroll-mt-6';
+  'mb-3.5 font-serif text-[20px] font-bold leading-[26px] text-foreground break-after-avoid scroll-mt-16 md:mb-3 md:text-[26px] md:leading-[32px] lg:scroll-mt-6';
 
 // Classic newspaper drop cap. Skipped for Bengali, where the first "letter" is often a
 // conjunct that ::first-letter would split.

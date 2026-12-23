@@ -8,7 +8,7 @@ import ArticleBody from '@/components/post/ArticleBody';
 import ArticleHeader from '@/components/post/ArticleHeader';
 import Comments from '@/components/post/Comments';
 import RelatedCarousel from '@/components/post/RelatedCarousel';
-import { PinnedArticleHeader, TableOfContents } from '@/components/post/TableOfContents';
+import { TableOfContents } from '@/components/post/TableOfContents';
 import { getPost } from '@/sanity/lib/post';
 
 type PostPageProps = {
@@ -47,12 +47,6 @@ export default async function PostPage({ params }: PostPageProps) {
   return (
     <>
       <Header />
-      <PinnedArticleHeader
-        entries={post.toc}
-        label={t('toc')}
-        closeLabel={t('close')}
-        title={post.article.title}
-      />
       <main
         className={`mx-auto w-full max-w-[834px] px-5 pb-4 pt-6 md:px-[42px] lg:max-w-[1146px] lg:pt-[22px] ${
           hasToc
@@ -60,8 +54,14 @@ export default async function PostPage({ params }: PostPageProps) {
             : ''
         }`}
       >
-        <article id="article-start" className="min-w-0">
-          <ArticleHeader article={post.article} kicker={post.kicker} />
+        <article className="min-w-0">
+          <ArticleHeader
+            article={post.article}
+            kicker={post.kicker}
+            toc={post.toc}
+            tocLabel={t('toc')}
+            closeLabel={t('close')}
+          />
           <div aria-hidden className="mb-[11px] mt-3 hidden h-0.5 bg-heavy md:block" />
           <div className="mt-6 md:mt-0">
             <ArticleBody
