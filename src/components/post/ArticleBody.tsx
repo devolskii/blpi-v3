@@ -1,7 +1,9 @@
 import { PortableText, type PortableTextComponents } from 'next-sanity';
 import type { SanityImageSource } from '@sanity/image-url';
-import { urlFor } from '@/sanity/lib/image';
+import { imageSize, urlFor } from '@/sanity/lib/image';
 import type { PostData } from '@/sanity/lib/post';
+import { splitSentences } from '@/sanity/lib/sentences';
+import ColumnSpreads, { type SpreadUnit } from './ColumnSpreads';
 
 type ArticleBodyProps = Pick<PostData, 'spreads' | 'headingIds' | 'endnoteNumbers'> & {
   locale: string;
@@ -49,22 +51,12 @@ export default function ArticleBody({
 
   const components: PortableTextComponents = {
     block: {
-      normal: ({ value, children }) => (
-        <p className={`${paragraph} ${value._key === firstParagraphKey ? dropCap : ''}`}>
-          {children}
-        </p>
-      ),
       h1: Heading,
       h2: Heading,
       h3: Heading,
       h4: Heading,
       h5: Heading,
       h6: Heading,
-      blockquote: ({ children }) => (
-        <blockquote className={`${paragraph} border-l-2 border-heavy pl-4 italic`}>
-          {children}
-        </blockquote>
-      ),
     },
     list: {
       bullet: ({ children }) => <ul className={`${paragraph} list-disc pl-6`}>{children}</ul>,
@@ -100,6 +92,7 @@ export default function ArticleBody({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={imageSrc(value, 800)}
+              {...imageSize(value)}
               alt={value.alt ?? ''}
               loading="lazy"
               className="h-auto w-full"
@@ -130,6 +123,7 @@ export default function ArticleBody({
               <img
                 key={image._key}
                 src={imageSrc(image, 600)}
+                {...imageSize(image)}
                 alt={image.alt ?? ''}
                 loading="lazy"
                 className={`h-auto object-cover ${value.layout === 'strip' ? 'w-3/4 shrink-0 snap-start' : 'w-full'}`}
@@ -157,18 +151,47 @@ export default function ArticleBody({
     },
   };
 
-  return (
-    <div className="font-serif text-[18px] leading-[20.52px] text-foreground md:text-[19px] md:leading-[24px]">
-      {spreads.map((spread, index) => (
-        <div
-          key={spread[0]?._key ?? index}
-          className={`flow-root md:columns-2 md:gap-[34px] md:[column-rule:1px_solid_var(--divider)] ${
-            index > 0 ? 'md:mt-10 md:border-t md:border-divider md:pt-3.5' : ''
-          }`}
-        >
-          <PortableText value={spread} components={components} />
-        </div>
-      ))}
-    </div>
+  // Paragraphs and quotes get their element from ColumnSpreads, which may split them.
+  const inline = ({ children }: { children?: React.ReactNode }) => <>{children}</>;
+  const inlineComponents: PortableTextComponents = {
+    ...components,
+    block: { normal: inline, blockquote: inline },
+  };
+
+  // A run of list items is one unit, so it renders as a single list.
+  const spreadStarts = new Set(spreads.map((spread) => spread[0]?._key));
+  const groups: (typeof blocks)[] = [];
+  for (const block of blocks) {
+    const group = groups.at(-1);
+    if (block.listItem && group?.[0].listItem) group.push(block);
+    else groups.push([block]);
+  }
+  const units = groups.map((group): SpreadUnit => {
+    const [block] = group;
+    const key = block._key;
+    const isQuote = block.style === 'blockquote';
+    if (block._type === 'block' && !block.listItem && (isQuote || block.style === 'normal')) {
+      return {
+        key,
+        text: {
+          tag: isQuote ? 'blockquote' : 'p',
+          className: isQuote ? `${paragraph} border-l-2 border-heavy pl-4 italic` : paragraph,
+          firstClassName: key === firstParagraphKey ? dropCap : undefined,
+        },
+        pieces: splitSentences(block).map((sentence) => (
+          <PortableText key={sentence._key} value={sentence} components={inlineComponents} />
+        )),
+      };
+    }
+    return {
+      key,
+      isHeading: /^h[1-6]$/.test(block.style ?? ''),
+      pieces: [<PortableText key={key} value={group} components={components} />],
+    };
+  });
+  const initialStarts = units.flatMap((unit, index) =>
+    index === 0 || spreadStarts.has(unit.key) ? [{ unit: index, piece: 0 }] : [],
   );
+
+  return <ColumnSpreads units={units} initialStarts={initialStarts} />;
 }
