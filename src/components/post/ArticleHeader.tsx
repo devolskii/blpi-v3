@@ -49,7 +49,11 @@ export default function ArticleHeader({
 
         <Img src={image} alt={title} eager className="aspect-400/263 w-full md:aspect-750/482" />
 
-        <ShareBar actions={shareActions} size="fixed" className="-mt-3 justify-between md:hidden" />
+        <ShareBar
+          actions={shareActions}
+          size="fixed"
+          className="-mt-3 max-md:justify-between max-md:gap-0 md:hidden"
+        />
       </header>
     </>
   );
