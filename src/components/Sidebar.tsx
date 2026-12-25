@@ -104,7 +104,7 @@ export default function Sidebar({ video, tabs, latest, quote, program, classic }
           <h3 className="font-heading text-[28px] leading-[1.14] md:text-[23px] md:leading-[1.15] 2xl:text-[26px] 2xl:leading-[1.33]">
             <Link href={classic.href}>{classic.title}</Link>
           </h3>
-          <p className="font-serif text-[19px] leading-[1.35] md:text-lg md:leading-[1.24] 2xl:text-[17px] 2xl:leading-[1.3]">
+          <p className="font-serif text-[19px] leading-[1.35] md:text-lg md:leading-[1.24] 2xl:text-[17px] 2xl:leading-[1.3] max-md:bn:text-[1.06rem] bn:leading-relaxed!">
             {classic.deck}
           </p>
           {classic.author && (

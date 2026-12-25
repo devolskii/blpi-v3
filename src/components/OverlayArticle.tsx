@@ -60,7 +60,7 @@ export default function OverlayArticle({
 
           {deck && (
             <p
-              className={`max-w-full whitespace-pre-line font-serif text-lg leading-[1.35] wrap-break-word md:text-[13px] md:leading-[1.22] 2xl:mt-10 2xl:text-[17px] 2xl:leading-normal ${
+              className={`max-w-full whitespace-pre-line font-serif text-lg leading-[1.35] wrap-break-word md:text-[13px] md:leading-[1.22] 2xl:mt-10 2xl:text-[17px] 2xl:leading-normal max-md:bn:text-[1.06rem] max-md:bn:leading-relaxed! 2xl:bn:leading-relaxed! ${
                 dark ? 'text-white 2xl:bg-black/60' : 'text-subtle'
               }`}
             >

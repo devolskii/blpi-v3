@@ -16,7 +16,7 @@ type ArticleFeatureProps = {
 };
 
 const mobileTitle = 'font-heading text-[28px] leading-[1.14]';
-const mobileDeck = 'font-serif text-[19px] leading-[1.35]';
+const mobileDeck = 'font-serif text-[19px] leading-[1.35] max-md:bn:text-[1.06rem] bn:leading-relaxed!';
 
 export default function ArticleFeature({
   article,
