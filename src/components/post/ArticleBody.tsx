@@ -148,6 +148,15 @@ export default function ArticleBody({
             ))}
           </ul>
         ) : null,
+      // Spans both columns, so the divider between them stops above it.
+      salutation: ({ value }: { value: { greeting?: string; signature?: string } }) => (
+        <div className="clear-both mb-5 mt-6 break-inside-avoid text-right md:mb-3 md:[column-span:all]">
+          {value.greeting && <p>{value.greeting}</p>}
+          {value.signature && (
+            <p className="whitespace-pre-line font-bold">{value.signature.trim()}</p>
+          )}
+        </div>
+      ),
     },
   };
 

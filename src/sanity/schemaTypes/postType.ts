@@ -1,6 +1,6 @@
 // src/sanity/schemaTypes/postType.ts
 import { defineType, defineField, defineArrayMember } from 'sanity';
-import { BellIcon, BlockquoteIcon, BookIcon, ImageIcon, ImagesIcon } from '@sanity/icons';
+import { BellIcon, BlockquoteIcon, BookIcon, EditIcon, ImageIcon, ImagesIcon } from '@sanity/icons';
 import { isUniquePerLanguage } from '../lib/isUniquePerLanguage';
 
 export const postType = defineType({
@@ -208,6 +208,38 @@ export const postType = defineType({
               return {
                 title: list[0] || 'Slogans',
                 subtitle: `Slogans (${list.length})`,
+              };
+            },
+          },
+        }),
+        // The sign-off that closes an article, e.g. "Revolutionary Greetings, / <organisation>"
+        defineArrayMember({
+          type: 'object',
+          name: 'salutation',
+          title: 'End Salutation',
+          icon: EditIcon,
+          fields: [
+            defineField({
+              name: 'greeting',
+              title: 'Greeting',
+              description: 'For example "Revolutionary Greetings,"',
+              type: 'string',
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: 'signature',
+              title: 'Signed by',
+              description: 'The person or organisation. Line breaks are kept.',
+              type: 'text',
+              rows: 3,
+            }),
+          ],
+          preview: {
+            select: { title: 'greeting', signature: 'signature' },
+            prepare({ title, signature }) {
+              return {
+                title: title || 'End Salutation',
+                subtitle: signature || 'End Salutation',
               };
             },
           },
