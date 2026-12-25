@@ -41,7 +41,7 @@ export default function LeadStory({
           </Link>
         </h2>
         <div className="pr-2 flex flex-col gap-4 md:mt-3 md:w-[148px] md:gap-3 2xl:mt-2 2xl:w-[222px] 2xl:gap-2">
-          <p className="font-serif text-[19px] leading-[1.35] md:text-[13px] md:leading-[1.24] 2xl:text-lg 2xl:leading-[1.22] max-md:bn:text-[1.06rem] max-2xl:bn:leading-relaxed! 2xl:bn:text-base! 2xl:bn:leading-normal!">
+          <p className="font-serif text-[19px] leading-[1.35] md:text-[13px] md:leading-[1.24] 2xl:text-base 2xl:leading-tight max-md:bn:text-[1.06rem] max-2xl:bn:leading-relaxed! 2xl:bn:leading-normal!">
             {deck}
           </p>
           {author && <Byline author={author} date={date} size="sm" />}
@@ -70,7 +70,7 @@ export default function LeadStory({
               <Img
                 src={item.image}
                 alt=""
-                className="h-[78px] w-[104px] shrink-0 md:order-2 md:aspect-7/4 md:h-auto md:w-full 2xl:aspect-141/105 2xl:bn:aspect-8/5 min-[101.25rem]:bn:aspect-3/2"
+                className="h-[78px] w-[104px] shrink-0 md:order-2 md:aspect-7/4 md:h-auto md:w-full 2xl:aspect-7/4 min-[101.25rem]:aspect-141/105 2xl:bn:aspect-8/5 min-[101.25rem]:bn:aspect-3/2"
               />
               <p className="line-clamp-2 flex-1 font-heading text-xl leading-[1.2] md:text-[17px] md:leading-[1.15] 2xl:text-xs 2xl:leading-[1.33] bn:font-serif bn:font-semibold bn:text-lg! bn:leading-normal! md:bn:text-base! 2xl:bn:text-[15px]! 2xl:bn:leading-[1.4]! min-[101.25rem]:bn:text-[17px]!">
                 {item.title}
