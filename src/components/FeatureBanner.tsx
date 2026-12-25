@@ -23,7 +23,7 @@ export default function FeatureBanner({ title, href, deck, image }: FeatureBanne
           <Highlight className="md:bg-highlight md:pr-2.5">{title}</Highlight>
         </Link>
       </h2>
-      <p className="relative font-serif text-[19px] leading-[1.35] md:max-w-[560px] md:font-heading md:text-[22px] md:leading-[1.4] 2xl:max-w-[833px] 2xl:text-[31px] 2xl:leading-[1.3]">
+      <p className="relative font-serif text-[19px] leading-[1.35] md:max-w-[560px] md:font-heading md:text-[22px] md:leading-[1.4] 2xl:max-w-[833px] 2xl:text-[31px] 2xl:leading-[1.3] max-md:bn:text-[1.06rem] max-md:bn:leading-relaxed">
         <Highlight className="md:bg-highlight md:pr-2">{deck}</Highlight>
       </p>
     </section>

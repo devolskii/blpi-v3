@@ -37,6 +37,11 @@ function splitIntoSpreads(blocks: ContentBlock[]) {
   let current: ContentBlock[] = [];
   let used = 0;
   blocks.forEach((block, index) => {
+    // The closing salutation always stays with the text it follows.
+    if (block._type === 'salutation') {
+      current.push(block);
+      return;
+    }
     const cost = block._type === 'block' ? toPlainText([block]).length : IMAGE_COST;
     const next = blocks[index + 1];
     // Never leave a heading stranded at the end of a spread.

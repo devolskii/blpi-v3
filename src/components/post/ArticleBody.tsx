@@ -15,9 +15,10 @@ const imageSrc = (value: SanityImageSource, width: number) =>
   urlFor(value).width(width).fit('max').auto('format').url();
 
 // Justified, with hyphenation so narrow columns don't open wide gaps between words.
-const paragraph = 'mb-5 text-justify hyphens-auto md:mb-3';
+// Bengali is only hyphenated beside images on phones, at the soft hyphens from hyphenate.ts.
+const paragraph = 'mb-5 text-justify hyphens-auto md:mb-3 bn:mb-4 bn:hyphens-manual md:bn:mb-4 md:bn:hyphens-none';
 const heading =
-  'mb-3.5 font-serif text-[20px] font-bold leading-[26px] text-foreground break-after-avoid scroll-mt-16 md:mb-3 md:text-[26px] md:leading-[32px] lg:scroll-mt-6';
+  'mb-3.5 font-serif text-[20px] font-bold leading-[26px] text-foreground break-after-avoid scroll-mt-16 md:mb-3 md:text-[26px] md:leading-[32px] lg:scroll-mt-6 bn:leading-[28px] md:bn:text-[22px] md:bn:leading-[32px]';
 
 // Classic newspaper drop cap. Skipped for Bengali, where the first "letter" is often a
 // conjunct that ::first-letter would split.
@@ -148,6 +149,15 @@ export default function ArticleBody({
             ))}
           </ul>
         ) : null,
+      // Spans both columns, so the divider between them stops above it.
+      salutation: ({ value }: { value: { greeting?: string; signature?: string } }) => (
+        <div className="clear-both mb-5 mt-6 break-inside-avoid text-right md:mb-3 md:[column-span:all]">
+          {value.greeting && <p>{value.greeting}</p>}
+          {value.signature && (
+            <p className="whitespace-pre-line font-bold">{value.signature.trim()}</p>
+          )}
+        </div>
+      ),
     },
   };
 

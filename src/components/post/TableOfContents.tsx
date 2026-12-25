@@ -151,7 +151,7 @@ export function StickyTitle({
           </Link>
 
           <h1
-            className={`min-w-0 flex-1 font-heading text-[36px] leading-[41px] text-foreground text-balance transition-all duration-300 ease-out motion-reduce:transition-none md:text-[52px] md:leading-[54px] md:tracking-[-0.8px] bn:text-[30px] bn:leading-[1.3] md:bn:text-[42px] md:bn:tracking-normal ${
+            className={`min-w-0 flex-1 font-heading text-[36px] leading-[41px] text-foreground text-balance lg:text-wrap transition-all duration-300 ease-out motion-reduce:transition-none md:text-[52px] md:leading-[54px] md:tracking-[-0.8px] bn:text-[30px] bn:leading-[1.3] md:bn:text-[42px] md:bn:tracking-normal ${
               pinned
                 ? 'max-lg:truncate max-lg:text-[16px]! max-lg:leading-10! max-lg:tracking-normal!'
                 : ''

@@ -69,14 +69,6 @@ html[lang='en'] {
 }
 
 html[lang='bn'] * {
-  /* Force system rendering engine to use complex text shaping (ligatures) */
-  font-variant-ligatures: common-ligatures contextual !important;
-  font-feature-settings:
-    'liga' on,
-    'clig' on,
-    'calt' on,
-    'init' on,
-    'medi' on,
-    'fina' on !important;
+  /* Leave font-feature-settings alone: forcing 'init' puts word-initial vowel signs mid-word. */
   text-rendering: optimizeLegibility !important;
 }
