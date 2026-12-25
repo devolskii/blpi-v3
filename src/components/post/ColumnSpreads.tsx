@@ -162,7 +162,7 @@ export default function ColumnSpreads({ units, initialStarts }: ColumnSpreadsPro
   return (
     <div
       ref={rootRef}
-      className="relative flow-root font-serif text-[18px] leading-[20.52px] text-foreground md:text-[19px] md:leading-[24px]"
+      className="relative flow-root font-serif text-[18px] leading-[20.52px] text-foreground md:text-[19px] md:leading-[24px] bn:text-[1.06rem] bn:leading-relaxed md:bn:text-[1.06rem] md:bn:leading-relaxed lg:bn:text-[18px]"
     >
       {starts.map((start, index) => {
         const end = starts[index + 1] ?? { unit: units.length, piece: 0 };
